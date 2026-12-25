@@ -15,6 +15,9 @@
 [CmdletBinding()]
 param([switch]$Undo)
 
+# A child scope, so that 'irm | iex' leaves nothing behind in the caller's shell.
+& {
+
 $ErrorActionPreference = 'Stop'
 
 $protocols = 'ms-gamebar', 'ms-gamebarservices', 'ms-gamingoverlay'
@@ -98,3 +101,4 @@ if (Get-Command Get-AppxPackage -ErrorAction SilentlyContinue) {
 }
 
 Write-Host 'Done. Sign out and back in if the popup still appears.'
+}
